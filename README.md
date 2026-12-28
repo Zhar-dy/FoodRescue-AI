@@ -1,53 +1,104 @@
 # FoodRescue AI
 
-An ML-powered township food-rescue prototype: inventory → trained surplus
-forecast → rule-based recommendation → offer → reservation → pickup → impact.
+**Predict surplus. Rescue food. Connect the township.**
 
-## Run the web app
+FoodRescue AI helps a small bakery estimate how much food will be left before closing time. The baker can then offer it at a lower price, and nearby residents can reserve it before it is thrown away.
 
-Node.js22+, then `npm ci`, `npm run dev`. Open http://localhost:3000.
-For a production demo use `npm run build` and `npm start`. pnpm is also supported.
-The exported trained model is included: no Python server, API key or paid AI
-service is needed for deployment. Use the same browser profile and website
-address for Merchant and Resident; localStorage does not synchronize devices.
+Built by team **404 Not Found**, Universiti Teknologi MARA, for the Sime Darby Property University Hackathon 2026.
 
-## See the ML working
+**Live demo:** ADD-YOUR-VERCEL-LINK-HERE
 
-Reset demo on Merchant: stock18, sales-so-far72, date2026-10-22, time19:30.
-Save inventory, then Predictions shows8 expected regular sales and10 leftovers.
-Change sales to100: expected sales becomes7 and leftovers11. Change time to20:30:
-the model estimates2 more regular sales. Outputs come from the learned tree.
-At21:00 new offers are disabled. Sales outside the training range use a labelled
-average-based fallback.
+## How it works
 
-Default rescue flow: stock18 →10 predicted leftovers → offer10 atRM6 → reserve2
-leaves8 available → collect gives stock16, rescued2, recovered offer valueRM12.
+1. The merchant saves the current stock, sales so far, date and time.
+2. A trained decision tree estimates how many items will be left.
+3. Fixed rules suggest a quantity and a discount.
+4. The merchant approves and publishes the offer.
+5. A resident reserves items and collects them before closing.
+6. The impact page counts only the food that was collected.
 
-## Validate and learn
+## Run it on your computer
 
-- `npm test`: prediction, Python/TypeScript parity and full storage/impact workflow.
-- `node scripts/generate-synthetic-sales.mjs --check`: reproducible180-day fixture.
-- `npm run lint`: FoodRescue code. `npm run lint:all` includes unused template
-  examples with existing errors. Build type-checks the whole project.
-- [Step-by-step ML guide](docs/ml-guide.md)
-- [Model and evaluation](docs/prediction.md)
-- [Recording checklist](docs/demo-checklist.md)
-- [Five-minute pitch](docs/pitch-script.md)
-- [Submission notes](docs/submission-notes.md)
+You need [Node.js](https://nodejs.org/) 22 or newer.
 
-## Evidence and limits
+```bash
+git clone https://github.com/Zhar-dy/FoodRescue-AI.git
+cd FoodRescue-AI
+npm ci
+npm run dev
+```
 
-The decision tree is fitted on150 earlier synthetic days and tested on30 later
-days. Mean absolute error:2.30 items versus2.85 for a time-average baseline on
-that synthetic holdout. These are not real merchant accuracy results.
-Hyperparameters are selected on a separate earlier validation period.
+Open http://localhost:3000 in your browser.
 
-The180 simulated days contain2160 hourly records for one bakery product.
-Half-hour snapshots require a documented synthetic allocation assumption.
-Discount, timing and82% sell-through rules are assumptions, not learned
-optimization. No automatic retraining, payments, real geolocation, food-safety
-verification, notifications, separate resident accounts or multi-device backend.
-Distance600m is illustrative; revenue totals are collected offer value.
+To run the production version:
 
-Disclose material AI assistance. Preserve the LICENSE and the
-[Shadcn Dashboard](https://shadcndashboard.dev/) template credit.
+```bash
+npm run build
+npm start
+```
+
+The trained model is already included, so you do not need a Python server, an API key or a paid AI service.
+
+> **Note:** Use the same browser for the merchant and resident screens. Data is saved in that browser and is not shared between devices.
+
+## Try the demo
+
+1. On the Merchant page, reset the demo. It starts with 18 buns in stock, 72 sold, on 2026-10-22 at 19:30.
+2. Save the inventory and open Predictions. It shows 8 more expected sales and 10 leftovers.
+3. Publish the offer: 10 buns at RM6 each.
+4. On the resident page, reserve 2 buns. 8 are still available.
+5. Confirm the pickup. Stock becomes 16, with 2 items rescued and RM12 recovered.
+
+Change the inputs to see the forecast change:
+
+| Sales so far | Time | Expected sales | Leftovers |
+|---|---|---|---|
+| 72 | 19:30 | 8 | 10 |
+| 100 | 19:30 | 7 | 11 |
+| 72 | 20:30 | 2 | 16 |
+
+New offers are switched off at 21:00. If the sales number is outside the training range, the app uses a labelled average-based estimate instead.
+
+## Model results
+
+| Method | Mean absolute error |
+|---|---|
+| Decision tree | **2.30 items** |
+| Time-average baseline | 2.85 items |
+
+- Trained on 150 synthetic days and tested on the 30 days after them.
+- The data covers one bakery product, with 2,160 hourly records over 180 days.
+- Settings were chosen using a separate, earlier validation period.
+- **These results come from synthetic data. They do not show accuracy for a real shop.**
+
+More detail: [ML guide](docs/ml-guide.md) and [model and evaluation](docs/prediction.md).
+
+## Tests
+
+```bash
+npm test
+npm run lint
+```
+
+`npm test` checks the forecast, confirms that the Python and TypeScript models give the same results, and runs the full flow from inventory to impact.
+
+## Limitations
+
+- The discount, timing and 82% sell-through figures are our assumptions, not learned from data.
+- Half-hour sales are estimated from hourly synthetic records.
+- The 600 m distance is only an example.
+- Revenue means the value of collected offers. No real payment is made.
+- Not included yet: accounts, payments, notifications, real location, food-safety checks, automatic retraining, and sharing data between devices.
+
+## Built with
+
+Next.js, React, TypeScript, Tailwind CSS and scikit-learn.
+
+## Credits
+
+- Interface based on the [Shadcn Dashboard](https://shadcndashboard.dev/) template.
+- ChatGPT/Codex assisted with implementation, code review and fixes, documentation, and generating the synthetic demo data. Our team is responsible for reviewing, testing and presenting the work.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
