@@ -20,7 +20,7 @@ ranges of similar examples.
 
 Set sales0: Predictions explicitly switches to Baseline fallback because this
 is outside the training sales range. Set time21:00: Recommendations disables
-publishing. Reset before recording the canonical10-leftover scenario.
+publishing. Reset to return to the default 10-leftover scenario.
 
 ## 3. Understand the files
 
@@ -58,6 +58,5 @@ Reset; publish10 items atRM6; reserve2 as resident. Available8, stock18,
 rescued0 and awaiting2. Confirm pickup: available8, stock16, rescued2,
 recovered offer valueRM12. Refresh and check persistence. Use one browser/origin.
 
-Your pitch can say: “A trained decision-tree forecast evaluated on synthetic
-bakery data, connected to a working food-rescue flow.” Explain that discounts
-remain rules, storage is browser-local and real merchant accuracy is unverified.
+Discounts are fixed rules, data is stored in the browser, and accuracy for a real
+merchant is unverified.

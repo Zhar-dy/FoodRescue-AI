@@ -96,7 +96,6 @@ Next.js, React, TypeScript, Tailwind CSS and scikit-learn.
 ## Credits
 
 - Interface based on the [Shadcn Dashboard](https://shadcndashboard.dev/) template.
-- ChatGPT/Codex assisted with implementation, code review and fixes, documentation, and generating the synthetic demo data. Our team is responsible for reviewing, testing and presenting the work.
 
 ## License
 

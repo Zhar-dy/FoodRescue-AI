@@ -138,7 +138,7 @@ export default function RecommendationsPage() {
         </p>
       </section>
 
-      {message && (
+      {message && published && (
         <p role="status" className="text-green-600">{message}</p>
       )}
 
