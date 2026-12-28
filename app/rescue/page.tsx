@@ -59,7 +59,11 @@ export default function RescuePage() {
   const [busyOfferId, setBusyOfferId] = useState<string | null>(null);
   const [actionError, setError] = useState("");
   const error = actionError || loadError;
-  const [notice, setNotice] = useState("");
+  const [notice, setNotice] = useState<{ reservationId: string; text: string } | null>(null);
+  // Hide the confirmation once the reservation is collected or the demo is reset.
+  const showNotice = reservations.some(
+    (reservation) => reservation.id === notice?.reservationId && reservation.status === "reserved"
+  );
   const reservationDetails = useMemo(
     () =>
       reservations.map((reservation) => ({
@@ -82,7 +86,7 @@ export default function RescuePage() {
 
     const quantity = quantities[offer.id] ?? 1;
     setError("");
-    setNotice("");
+    setNotice(null);
     setBusyOfferId(offer.id);
 
     try {
@@ -96,10 +100,11 @@ export default function RescuePage() {
         throw new Error("There aren’t enough items left for that quantity.");
       }
 
-      reserveOffer(offer.id, quantity);
-      setNotice(
-        `Reservation confirmed — ${quantity} × ${offer.productName}. Your reservation is saved on this device.`
-      );
+      const reservation = reserveOffer(offer.id, quantity);
+      setNotice({
+        reservationId: reservation.id,
+        text: `Reservation confirmed — ${quantity} × ${offer.productName}. Your reservation is saved on this device.`,
+      });
       setQuantities((current) => ({ ...current, [offer.id]: 1 }));
       reload();
     } catch (cause) {
@@ -185,12 +190,12 @@ export default function RescuePage() {
           </div>
         </section>
 
-        {notice && (
+        {notice && showNotice && (
           <div role="status" className="mt-6 flex gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-950">
             <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-emerald-700" aria-hidden="true" />
             <div>
               <p className="font-bold">You’re all set!</p>
-              <p className="mt-1 leading-5">{notice}</p>
+              <p className="mt-1 leading-5">{notice.text}</p>
               <a href="#my-reservations" className="mt-2 inline-flex items-center gap-1 font-semibold underline underline-offset-4">
                 View my reservations <ArrowRight className="size-3.5" aria-hidden="true" />
               </a>
