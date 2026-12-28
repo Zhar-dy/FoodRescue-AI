@@ -6,6 +6,7 @@ FoodRescue AI helps a small bakery estimate how much food will be left before cl
 
 Built by team **404 Not Found**, Universiti Teknologi MARA, for the Sime Darby Property University Hackathon 2026.
 
+**Live demo:** https://food-rescue-ai-orcin.vercel.app/
 
 ## How it works
 
